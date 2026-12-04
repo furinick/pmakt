@@ -14,7 +14,11 @@ app.use(cors());
 app.use(express.json()); // parses JSON request bodies into req.body
 app.use(express.static(path.join(__dirname, "..", "public")));
 
+// Offer api
 app.use("/api/offers", require("./routes/offers"));
+
+// Catalogue api
+app.use("/api", require("./routes/catalogue"));
 
 // Unknown API route -> JSON 404 (not Express' default HTML page)
 app.use("/api", (req, res) => {

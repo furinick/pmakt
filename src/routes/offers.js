@@ -9,7 +9,7 @@
  */
 
 const express = require("express");
-const { all } = require("../db");
+const { all, get } = require("../db");
 
 const router = express.Router();
 
@@ -82,6 +82,34 @@ router.get("/", async (req, res) => {
     params,
   );
   res.json(offers);
+});
+
+/**
+ * GET /api/offers/:id
+ * Responds 200 with one offer (same fields as the list), 400 if the id is
+ * not a number, or 404 if no offer has that id.
+ */
+router.get("/:id", async (req, res) => {
+  if (!/^\d+$/.test(req.params.id)) {
+    return res.status(400).json({ error: "id must be a number" });
+  }
+  const offer = await get(
+    `SELECT o.id, o.type, o.condition, o.price_cents, o.description,
+            o.status, o.created_at,
+            p.id AS product_id, p.name AS product_name, p.release_year,
+            m.name AS model_name,
+            mf.id AS manufacturer_id, mf.name AS manufacturer_name,
+            u.id AS user_id, u.username AS seller, u.city
+       FROM offers o
+       JOIN products p       ON p.id = o.product_id
+       JOIN models m         ON m.id = p.model_id
+       JOIN manufacturers mf ON mf.id = p.manufacturer_id
+       JOIN users u          ON u.id = o.user_id
+      WHERE o.id = ?`,
+    [Number(req.params.id)],
+  );
+  if (!offer) return res.status(404).json({ error: "Offer not found" });
+  res.json(offer);
 });
 
 module.exports = router;
