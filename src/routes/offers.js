@@ -35,4 +35,4 @@ router.get("/", async (req, res) => {
   res.json(offers);
 });
 
-module.export = router;
+module.exports = router;
