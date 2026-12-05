@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product - pmakt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>pmakt</h1>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="offers.html">All offers</a>
+        <a href="submit.html">New offer</a>
+      </nav>
+    </header>
+
+    <main>
+      <p id="product-message" role="status"></p>
+
+      <section id="product-info" aria-labelledby="product-title" hidden>
+        <div class="product-image" aria-hidden="true">▣</div>
+        <div>
+          <h2 id="product-title"></h2>
+          <p id="product-description"></p>
+          <label
+            >Condition
+            <select id="condition-select">
+              <option value="">Any condition</option>
+              <option value="new">New</option>
+              <option value="open box">Open box</option>
+              <option value="like new">Like new</option>
+              <option value="used">Used</option>
+              <option value="for parts">For parts</option>
+            </select>
+          </label>
+          <dl class="prices">
+            <div>
+              <dt>Lowest sell price</dt>
+              <dd id="lowest-sell">-</dd>
+            </div>
+            <div>
+              <dt>Highest buy price</dt>
+              <dd id="highest-buy">-</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="columns" id="offer-columns" hidden>
+        <section aria-labelledby="sell-title">
+          <h3 id="sell-title">For sale</h3>
+          <ul id="sell-list" class="offer-list"></ul>
+        </section>
+        <section aria-labelledby="buy-title">
+          <h3 id="buy-title">Wanted</h3>
+          <ul id="buy-list" class="offer-list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>pmakt, a web development project</p>
+    </footer>
+
+    <script src="js/format.js"></script>
+    <script src="js/product.js"></script>
+  </body>
+</html>
