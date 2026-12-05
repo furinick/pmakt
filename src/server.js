@@ -14,11 +14,14 @@ app.use(cors());
 app.use(express.json()); // parses JSON request bodies into req.body
 app.use(express.static(path.join(__dirname, "..", "public")));
 
-// Offer api
+// Offer API
 app.use("/api/offers", require("./routes/offers"));
 
-// Catalogue api
+// Catalogue API
 app.use("/api", require("./routes/catalogue"));
+
+// Manufacturer API
+app.use("/api/manufacturers", require("./routes/manufacturers"));
 
 // Unknown API route -> JSON 404 (not Express' default HTML page)
 app.use("/api", (req, res) => {
@@ -27,8 +30,11 @@ app.use("/api", (req, res) => {
 
 // Error handler: four arguments is how Express recognizes it
 app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ error: "Internal server error" });
+  const status = err.status && err.status < 500 ? err.status : 500;
+  if (status === 500) console.error(err);
+  res.status(status).json({
+    error: status === 500 ? "Internal server error" : err.message,
+  });
 });
 
 app.listen(PORT, () =>
