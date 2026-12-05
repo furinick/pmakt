@@ -109,10 +109,12 @@ async function validateOffer(body) {
  * or 400 if a parameter has an invalid value.
  */
 router.get("/", async (req, res) => {
-  const { type, status, category, manufacturer, year } = req.query;
+  const { type, status, manufacturer, year, category, product, condition } =
+    req.query;
   const where = [];
   const params = [];
 
+  // Type filter
   if (type !== undefined) {
     if (!TYPES.includes(type)) {
       return res.status(400).json({ error: "type must be 'sell' or 'buy'" });
@@ -121,6 +123,7 @@ router.get("/", async (req, res) => {
     params.push(type);
   }
 
+  // Status filter
   if (status !== undefined) {
     if (!STATUSES.includes(status)) {
       return res
@@ -131,6 +134,7 @@ router.get("/", async (req, res) => {
     params.push(status);
   }
 
+  // Category filter
   if (category !== undefined) {
     if (!isId(category)) {
       return res.status(400).json({ error: "category must be a number" });
@@ -139,6 +143,7 @@ router.get("/", async (req, res) => {
     params.push(Number(category));
   }
 
+  // Manufacturer filter
   if (manufacturer !== undefined) {
     if (!isId(manufacturer)) {
       return res.status(400).json({ error: "manufacturer must be a number" });
@@ -147,12 +152,33 @@ router.get("/", async (req, res) => {
     params.push(Number(manufacturer));
   }
 
+  // Year filter
   if (year !== undefined) {
     if (!/^\d{4}$/.test(year)) {
       return res.status(400).json({ error: "year must be a 4-digit number" });
     }
     where.push("p.release_year = ?");
     params.push(Number(year));
+  }
+
+  // Product filter
+  if (product !== undefined) {
+    if (!isId(product)) {
+      return res.status(400).json({ error: "product must be a number" });
+    }
+    where.push("o.product_id = ?");
+    params.push(Number(product));
+  }
+
+  // Condition filter
+  if (condition !== undefined) {
+    if (!CONDITIONS.includes(condition)) {
+      return res
+        .status(400)
+        .json({ error: `condition must be one of: ${CONDITIONS.join(", ")}` });
+    }
+    where.push("o.condition = ?");
+    params.push(condition);
   }
 
   const offers = await all(
