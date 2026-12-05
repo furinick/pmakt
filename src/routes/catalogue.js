@@ -2,6 +2,7 @@
  * Read-only lists used to fill the form dropdowns and filters.
  * Mounted in server.js under /api.
  *
+ *   GET /api/categories     categories of products
  *   GET /api/products       products with model and manufacturer names
  *   GET /api/manufacturers  all manufacturers
  *   GET /api/users          all users (id, name, username, city; no email)
@@ -25,6 +26,10 @@ router.get("/products", async (req, res) => {
         ORDER BY m.name, mf.name, p.name`,
     ),
   );
+});
+
+router.get("/categories", async (req, res) => {
+  res.json(await all("SELECT id, name FROM categories ORDER BY name"));
 });
 
 router.get("/manufacturers", async (req, res) => {

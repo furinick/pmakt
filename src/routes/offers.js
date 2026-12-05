@@ -26,11 +26,13 @@ const OFFER_SELECT = `
          o.status, o.created_at,
          p.id AS product_id, p.name AS product_name, p.release_year,
          m.name AS model_name,
+         c.id AS category_id, c.name AS category_name,
          mf.id AS manufacturer_id, mf.name AS manufacturer_name,
          u.id AS user_id, u.username AS seller, u.city
     FROM offers o
     JOIN products p       ON p.id = o.product_id
     JOIN models m         ON m.id = p.model_id
+    JOIN categories c     ON c.id = m.category_id
     JOIN manufacturers mf ON mf.id = p.manufacturer_id
     JOIN users u          ON u.id = o.user_id`;
 
@@ -100,13 +102,14 @@ async function validateOffer(body) {
  * Query parameters (all optional, combined with AND):
  *   type         'sell' | 'buy'
  *   status       'active' | 'closed'
+ *   category     id of the category (GPU, CPU, RAM, ...)
  *   manufacturer id of the manufacturer that built the product
  *   year         release year of the product
  * Responds 200 with an array of offers ([] when nothing matches),
  * or 400 if a parameter has an invalid value.
  */
 router.get("/", async (req, res) => {
-  const { type, status, manufacturer, year } = req.query;
+  const { type, status, category, manufacturer, year } = req.query;
   const where = [];
   const params = [];
 
@@ -126,6 +129,14 @@ router.get("/", async (req, res) => {
     }
     where.push("o.status = ?");
     params.push(status);
+  }
+
+  if (category !== undefined) {
+    if (!isId(category)) {
+      return res.status(400).json({ error: "category must be a number" });
+    }
+    where.push("m.category_id = ?");
+    params.push(Number(category));
   }
 
   if (manufacturer !== undefined) {
