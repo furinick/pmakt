@@ -7,7 +7,10 @@ const offersList = document.getElementById("offers");
 const message = document.getElementById("status-message");
 const filtersForm = document.getElementById("filters");
 
-/** @param {number} cents @returns {string} e.g. "R$ 19.999,00" */
+/**
+ * @param {number} cents
+ * @returns {string} e.g. "R$ 19.999,00"
+ */
 function formatPrice(cents) {
   return (cents / 100).toLocaleString("pt-BR", {
     style: "currency",
@@ -15,18 +18,25 @@ function formatPrice(cents) {
   });
 }
 
-/** SQLite stores UTC as "YYYY-MM-DD HH:MM:SS"; the Z makes JS read it as UTC. */
+/**
+ * SQLite stores UTC as "YYYY-MM-DD HH:MM:SS"
+ * the Z makes JS read it as UTC.
+ */
+
 function formatDate(value) {
   return new Date(value.replace(" ", "T") + "Z").toLocaleString("pt-BR");
 }
 
-/** Builds one <li> for an offer. textContent (not innerHTML) so data can't inject HTML. */
+/**
+ * Builds one <li> for an offer.
+ * textContent (not innerHTML) so data can't inject HTML.
+ */
 function renderOffer(offer) {
   const li = document.createElement("li");
   li.className = `offer offer--${offer.type}`;
 
   const title = document.createElement("h3");
-  title.textContent = `${offer.manufacturer_name} ${offer.model_name} (${offer.product_name})`;
+  title.textContent = `${offer.category_name}: ${offer.manufacturer_name} ${offer.model_name} (${offer.product_name})`;
 
   const meta = document.createElement("p");
   meta.textContent =
@@ -47,7 +57,9 @@ function renderOffer(offer) {
   return li;
 }
 
-/** Fetches offers using the current filter values and shows them. */
+/**
+ * Fetches offers using the current filter values and shows them.
+ */
 async function loadOffers() {
   const params = new URLSearchParams(new FormData(filtersForm));
 
@@ -73,6 +85,16 @@ async function loadOffers() {
   }
 }
 
+/** Fills the category dropdown from the API. */
+async function loadCategories() {
+  const response = await fetch("/api/categories");
+  const categories = await response.json();
+  const select = document.getElementById("category-filter");
+  for (const c of categories) {
+    select.append(new Option(c.name, c.id));
+  }
+}
+
 /** Fills the manufacturer dropdown from the API. */
 async function loadManufacturers() {
   const response = await fetch("/api/manufacturers");
@@ -89,5 +111,6 @@ filtersForm.addEventListener("submit", (event) => {
 });
 filtersForm.addEventListener("reset", () => setTimeout(loadOffers, 0)); // after the form clears
 
+loadCategories();
 loadManufacturers();
 loadOffers();
