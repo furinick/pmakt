@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New offer - pmakt</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>pmakt</h1>
+      <nav aria-label="Main">
+        <a href="index.html">Offers</a>
+        <a href="submit.html" aria-current="page">New offer</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="new-title">
+        <h2 id="new-title">New offer</h2>
+        <form id="offer-form" novalidate>
+          <label
+            >Type
+            <select name="type">
+              <option value="">Choose...</option>
+              <option value="sell">Sell</option>
+              <option value="buy">Buy</option>
+            </select>
+            <span class="error" data-for="type"></span>
+          </label>
+
+          <label
+            >Product
+            <select name="product_id" id="product-select">
+              <option value="">Choose...</option>
+            </select>
+            <span class="error" data-for="product_id"></span>
+          </label>
+
+          <label
+            >Posted by
+            <select name="user_id" id="user-select">
+              <option value="">Choose...</option>
+            </select>
+            <span class="error" data-for="user_id"></span>
+          </label>
+
+          <label
+            >Condition
+            <select name="condition">
+              <option value="">Choose...</option>
+              <option value="new">New</option>
+              <option value="open box">Open box</option>
+              <option value="like new">Like new</option>
+              <option value="used">Used</option>
+              <option value="for parts">For parts</option>
+            </select>
+            <span class="error" data-for="condition"></span>
+          </label>
+
+          <label
+            >Price (R$)
+            <input
+              type="number"
+              name="price"
+              min="0.01"
+              step="0.01"
+              placeholder="e.g. 4500.00"
+            />
+            <span class="error" data-for="price"></span>
+          </label>
+
+          <label
+            >Description
+            <textarea name="description" maxlength="500" rows="3"></textarea>
+            <span class="error" data-for="description"></span>
+          </label>
+
+          <ul id="form-errors" role="alert"></ul>
+          <button type="submit">Create offer</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>pmakt, a web development project</p>
+    </footer>
+
+    <script src="js/submit.js"></script>
+  </body>
+</html>

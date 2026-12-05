@@ -1,0 +1,106 @@
+/**
+ * Create-offer page: validates the form on the client, posts it to
+ * /api/offers, and shows field errors or the server's validation messages.
+ */
+
+const offerForm = document.getElementById("offer-form");
+const formErrors = document.getElementById("form-errors");
+
+/**
+ * Checks the form values on the client.
+ * @param {Object} v - values from the form (all strings).
+ * @returns {Object} map of field name -> message; empty when valid.
+ */
+function validateOfferForm(v) {
+  const errors = {};
+  if (!["sell", "buy"].includes(v.type)) errors.type = "Choose sell or buy.";
+  if (!v.product_id) errors.product_id = "Choose a product.";
+  if (!v.user_id) errors.user_id = "Choose who is posting.";
+  if (!v.condition) errors.condition = "Choose a condition.";
+  const price = Number(v.price);
+  if (v.price === "" || Number.isNaN(price) || price <= 0) {
+    errors.price = "Enter a price greater than zero.";
+  }
+  if (v.description.length > 500)
+    errors.description = "At most 500 characters.";
+  return errors;
+}
+
+/** Shows a field -> message map next to the fields, and clears the rest. */
+function showFieldErrors(errors) {
+  for (const span of offerForm.querySelectorAll(".error")) {
+    span.textContent = errors[span.dataset.for] || "";
+  }
+}
+
+/** Shows server-side problems (the `details` array of a 400) as a list. */
+function showServerErrors(messages) {
+  formErrors.replaceChildren(
+    ...messages.map((text) => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      return li;
+    }),
+  );
+}
+
+offerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  showServerErrors([]);
+
+  const values = Object.fromEntries(new FormData(offerForm));
+  const errors = validateOfferForm(values);
+  showFieldErrors(errors);
+  if (Object.keys(errors).length) return; // stop here, never hit the server
+
+  const body = {
+    type: values.type,
+    product_id: Number(values.product_id),
+    user_id: Number(values.user_id),
+    condition: values.condition,
+    price_cents: Math.round(Number(values.price) * 100), // reais -> cents
+    description: values.description,
+  };
+
+  try {
+    const response = await fetch("/api/offers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) {
+      const data = await response.json();
+      showServerErrors(
+        data.details || [data.error || "Could not create the offer."],
+      );
+      return;
+    }
+    window.location.href = "index.html"; // go see the new offer in the list
+  } catch (err) {
+    showServerErrors(["Could not reach the server."]);
+  }
+});
+
+/** Fills the product and seller dropdowns. */
+async function loadFormOptions() {
+  const [products, users] = await Promise.all([
+    fetch("/api/products").then((r) => r.json()),
+    fetch("/api/users").then((r) => r.json()),
+  ]);
+  const productSelect = document.getElementById("product-select");
+  for (const p of products) {
+    const line = p.line_name ? ` ${p.line_name}` : "";
+    productSelect.append(
+      new Option(
+        `${p.manufacturer_name}${line} ${p.model_name} (${p.name})`,
+        p.id,
+      ),
+    );
+  }
+  const userSelect = document.getElementById("user-select");
+  for (const u of users) {
+    userSelect.append(new Option(`${u.username} (${u.city})`, u.id));
+  }
+}
+
+loadFormOptions();
