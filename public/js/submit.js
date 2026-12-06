@@ -1,10 +1,12 @@
 /**
- * Create-offer page: validates the form on the client, posts it to
- * /api/offers, and shows field errors or the server's validation messages.
+ * Create/edit offer page. With no query string it creates an offer (POST).
+ * With ?edit=ID it loads that offer into the form and saves with PUT.
+ * Validates on the client first, then shows the server's messages if any.
  */
 
 const offerForm = document.getElementById("offer-form");
 const formErrors = document.getElementById("form-errors");
+const editId = new URLSearchParams(window.location.search).get("edit");
 
 /**
  * Checks the form values on the client.
@@ -60,22 +62,24 @@ offerForm.addEventListener("submit", async (event) => {
     condition: values.condition,
     price_cents: Math.round(Number(values.price) * 100), // reais -> cents
     description: values.description,
+    status: values.status || "active",
   };
 
+  const url = editId ? `/api/offers/${editId}` : "/api/offers";
   try {
-    const response = await fetch("/api/offers", {
-      method: "POST",
+    const response = await fetch(url, {
+      method: editId ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
     if (!response.ok) {
       const data = await response.json();
       showServerErrors(
-        data.details || [data.error || "Could not create the offer."],
+        data.details || [data.error || "Could not save the offer."],
       );
       return;
     }
-    window.location.href = "index.html"; // go see the new offer in the list
+    window.location.href = "offers.html"; // see the result in the list
   } catch (err) {
     showServerErrors(["Could not reach the server."]);
   }
@@ -103,4 +107,33 @@ async function loadFormOptions() {
   }
 }
 
-loadFormOptions();
+/** Edit mode: switches the texts and copies the stored offer into the fields. */
+async function loadOfferForEditing() {
+  document.getElementById("new-title").textContent = "Edit offer";
+  document.getElementById("submit-button").textContent = "Save changes";
+  document.getElementById("status-field").hidden = false;
+  document.title = "Edit offer - pmakt";
+
+  const response = await fetch(`/api/offers/${encodeURIComponent(editId)}`);
+  const offer = await response.json();
+  if (!response.ok) {
+    showServerErrors([offer.error || "Could not load the offer."]);
+    return;
+  }
+
+  const f = offerForm.elements;
+  f.type.value = offer.type;
+  f.product_id.value = offer.product_id;
+  f.user_id.value = offer.user_id;
+  f.condition.value = offer.condition;
+  f.price.value = (offer.price_cents / 100).toFixed(2); // cents -> reais
+  f.description.value = offer.description ?? "";
+  f.status.value = offer.status;
+}
+
+async function init() {
+  await loadFormOptions(); // the dropdowns must exist before we can select in them
+  if (editId) await loadOfferForEditing();
+}
+
+init();

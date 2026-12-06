@@ -76,8 +76,16 @@
             <span class="error" data-for="description"></span>
           </label>
 
+          <label id="status-field" hidden
+            >Status
+            <select name="status">
+              <option value="active">Active</option>
+              <option value="closed">Closed</option>
+            </select>
+          </label>
+
           <ul id="form-errors" role="alert"></ul>
-          <button type="submit">Create offer</button>
+          <button type="submit" id="submit-button">Create offer</button>
         </form>
       </section>
     </main>

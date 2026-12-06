@@ -353,6 +353,31 @@ main form:not(#filters) {
   color: var(--base);
 }
 
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.actions button {
+  margin-top: 0;
+}
+
+a.button {
+  padding: 0.5rem 1rem;
+  background: var(--overlay);
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+a.button:hover {
+  background: var(--blue);
+  color: var(--base);
+}
 /* ============================================================
    PRODUCT PAGE
    ============================================================ */

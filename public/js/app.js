@@ -53,7 +53,28 @@ function renderOffer(offer) {
   const date = document.createElement("small");
   date.textContent = formatDate(offer.created_at);
 
-  li.append(title, meta, price, desc, date);
+  const del = document.createElement("button");
+  del.type = "button";
+  del.textContent = "Delete";
+  del.addEventListener("click", async () => {
+    if (!confirm("Delete this offer?")) return;
+    const response = await fetch(`/api/offers/${offer.id}`, {
+      method: "DELETE",
+    });
+    if (response.ok) loadOffers();
+    else message.textContent = "Could not delete the offer.";
+  });
+
+  const edit = document.createElement("a");
+  edit.href = `submit.html?edit=${offer.id}`;
+  edit.className = "button";
+  edit.textContent = "Edit";
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  actions.append(edit, del);
+
+  li.append(title, meta, price, desc, date, actions);
   return li;
 }
 
@@ -81,6 +102,7 @@ async function loadOffers() {
     offersList.replaceChildren(...data.map(renderOffer));
     message.textContent = data.length ? "" : "No offers match these filters.";
   } catch (err) {
+    console.error(err);
     message.textContent = "Could not reach the server.";
   }
 }
