@@ -102,6 +102,21 @@ header h1 {
   letter-spacing: 0.02em;
 }
 
+.brand a {
+  display: inline-block;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--blue);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
