@@ -1,0 +1,539 @@
+/* ============================================================
+   VARIABLES
+   ============================================================ */
+:root {
+  --base: #000000;
+  --surface: #171717;
+  --overlay: #2c313c;
+
+  --text: #ffffff;
+  --subtext: #abb2bf;
+  --muted: #7f848e;
+
+  --blue: #61afef;
+  --cyan: #56b6c2;
+  --green: #98c379;
+  --red: #e06c75;
+  --yellow: #e5c07b;
+  --orange: #d19a66;
+  --purple: #c678dd;
+
+  --space: 1rem;
+  --width: 1100px;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   RESET AND BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* keep the HTML `hidden` attribute working on elements that set display */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  font-size: 17px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--base);
+  color: var(--text);
+  font-family:
+    "Liberation Sans", "LiterationSans Nerd Font", Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+h3 {
+  font-size: 1.15rem;
+  color: var(--subtext);
+}
+
+p {
+  margin: 0 0 0.75em;
+}
+
+a {
+  color: var(--blue);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   HEADER, NAV, FOOTER
+   ============================================================ */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem var(--space);
+  padding: 0.75rem var(--space);
+  background: var(--surface);
+  border-bottom: 1px solid var(--overlay);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+nav a {
+  padding: 0.3rem 0.7rem;
+  color: var(--subtext);
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+nav a:hover {
+  background: var(--overlay);
+  color: var(--text);
+}
+
+nav a[aria-current="page"] {
+  background: var(--blue);
+  color: var(--base);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+main > section {
+  margin-bottom: 1.5rem;
+}
+
+footer {
+  padding: 0.75rem var(--space);
+  background: var(--surface);
+  border-top: 1px solid var(--overlay);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+form label {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--subtext);
+  font-size: 0.95rem;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--overlay);
+  border-radius: 0;
+  font: inherit;
+  transition: border-color 0.2s ease;
+}
+
+select:hover,
+input:hover,
+textarea:hover {
+  border-color: var(--muted);
+}
+
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--blue);
+  outline: none;
+}
+
+select:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background: var(--blue);
+  color: var(--base);
+  border: none;
+  border-radius: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--cyan);
+}
+
+button:disabled {
+  background: var(--overlay);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+button[type="reset"] {
+  background: var(--overlay);
+  color: var(--text);
+}
+
+button[type="reset"]:hover {
+  background: var(--muted);
+}
+
+/* page forms (home search, create offer): one column */
+main form:not(#filters) {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 36rem;
+}
+
+/* filter bar on the "all offers" page */
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  padding: var(--space);
+  background: var(--surface);
+  border: 1px solid var(--overlay);
+}
+
+#filters label {
+  flex: 1 1 10rem;
+}
+
+/* validation messages */
+.error {
+  min-height: 1.2em;
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+#form-errors {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--red);
+}
+
+#form-errors:empty {
+  display: none;
+}
+
+[role="status"] {
+  color: var(--yellow);
+  min-height: 1.5em;
+}
+
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
+.hero {
+  max-width: 40rem;
+  margin: 1rem auto 0;
+  padding: var(--space);
+  background: var(--surface);
+  border-left: 4px solid var(--blue);
+}
+
+.hero p {
+  color: var(--subtext);
+}
+
+/* ============================================================
+   ALL OFFERS PAGE
+   ============================================================ */
+.offers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.offer {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+  padding: var(--space);
+  background: var(--surface);
+  border-left: 4px solid var(--muted);
+}
+
+.offer--sell {
+  border-left-color: var(--green);
+}
+.offer--buy {
+  border-left-color: var(--purple);
+}
+
+.offer h3 {
+  margin: 0;
+  color: var(--text);
+}
+
+.offer p {
+  margin: 0;
+  color: var(--subtext);
+}
+.offer small {
+  color: var(--muted);
+}
+
+.price {
+  color: var(--green);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.offer--buy .price,
+.offer-card--buy .price {
+  color: var(--purple);
+}
+
+.offer button {
+  justify-self: start;
+  margin-top: 0.4rem;
+  background: var(--overlay);
+  color: var(--red);
+}
+
+.offer button:hover:not(:disabled) {
+  background: var(--red);
+  color: var(--base);
+}
+
+/* ============================================================
+   PRODUCT PAGE
+   ============================================================ */
+
+/* header block: category box + title, year, condition picker */
+#product-info {
+  display: grid;
+  gap: var(--space);
+  padding: var(--space);
+  background: var(--surface);
+  border: 1px solid var(--overlay);
+}
+
+.product-image {
+  width: 100%;
+  max-width: 12rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--base);
+  border: 1px solid var(--overlay);
+  color: var(--muted);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+#product-description {
+  color: var(--subtext);
+}
+
+/* BUY and SELL summary boxes, side by side even on a phone */
+.summaries {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space);
+  margin-bottom: 1.5rem;
+}
+
+.summary {
+  padding: var(--space);
+  background: var(--surface);
+  border-top: 4px solid var(--muted);
+}
+
+.summary--buy {
+  border-top-color: var(--purple);
+}
+.summary--sell {
+  border-top-color: var(--green);
+}
+
+.summary h3 {
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary dl {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.summary dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.summary dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* one list of expandable offer rows */
+.offer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.offer-card {
+  background: var(--surface);
+  border-left: 4px solid var(--muted);
+}
+
+.offer-card--sell {
+  border-left-color: var(--green);
+}
+.offer-card--buy {
+  border-left-color: var(--purple);
+}
+
+.offer-card summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  list-style: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.offer-card summary::-webkit-details-marker {
+  display: none;
+}
+.offer-card summary:hover {
+  background: var(--overlay);
+}
+
+.offer-card[open] summary {
+  background: var(--overlay);
+}
+
+.thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  background: var(--base);
+  color: var(--muted);
+}
+
+.card-name {
+  overflow-wrap: anywhere;
+}
+
+.card-body {
+  padding: 0.75rem;
+  border-top: 1px solid var(--overlay);
+  color: var(--subtext);
+}
+
+.card-body p {
+  margin: 0 0 0.4rem;
+}
+.card-body small {
+  color: var(--muted);
+}
+
+/* ============================================================
+   TABLET (600px and up)
+   ============================================================ */
+@media (min-width: 600px) {
+  .offers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #product-info {
+    grid-template-columns: auto 1fr;
+  }
+
+  .product-image {
+    width: 12rem;
+  }
+}
+
+/* ============================================================
+   DESKTOP (960px and up)
+   ============================================================ */
+@media (min-width: 960px) {
+  .offers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  main {
+    padding: 1.5rem;
+  }
+
+  .hero {
+    padding: 1.5rem;
+  }
+}
+
+/* ============================================================
+   USER PREFERENCES
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

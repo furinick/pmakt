@@ -1,6 +1,6 @@
 /**
- * Product page: shows one catalogue entry, its best prices for the chosen
- * condition, and its active sell offers (left) and buy offers (right).
+ * Product page: shows one catalogue entry, the best sell and buy prices for
+ * the chosen condition, and the list of active offers.
  * The product id comes from the URL: product.html?id=2
  */
 
@@ -13,12 +13,11 @@ function describeProduct(p) {
   const line = p.line_name ? ` in the ${p.line_name} line` : "";
   return (
     `${p.model_name}, a ${p.category_name} designed by ${p.designer_name}. ` +
-    `This version is the "${p.name}" built by ${p.manufacturer_name}${line}, ` +
-    `released in ${p.release_year}.`
+    `This version is the "${p.name}" built by ${p.manufacturer_name}${line}.`
   );
 }
 
-/** Builds one expandable card. <details> opens and closes with no JS. */
+/** Builds one expandable row. <details> opens and closes with no JS. */
 function renderOfferCard(offer) {
   const card = document.createElement("li");
   const details = document.createElement("details");
@@ -33,7 +32,7 @@ function renderOfferCard(offer) {
 
   const name = document.createElement("span");
   name.className = "card-name";
-  name.textContent = `${offer.manufacturer_name} ${offer.model_name} (${offer.condition})`;
+  name.textContent = `${offer.type === "sell" ? "SELL" : "BUY"} · ${offer.condition} · ${offer.seller}`;
 
   const price = document.createElement("span");
   price.className = "price";
@@ -75,41 +74,38 @@ async function loadPrices() {
     prices.highest_buy === null ? "-" : formatPrice(prices.highest_buy);
 }
 
-/** Loads the active offers of one type and fills its list. */
-async function loadSide(type, listId) {
-  const params = new URLSearchParams({
-    product: productId,
-    type,
-    status: "active",
-  });
+/** Loads the active offers of both types and fills the counts and the list. */
+async function loadOffers() {
+  const params = new URLSearchParams({ product: productId, status: "active" });
   if (conditionSelect.value) params.set("condition", conditionSelect.value);
   const offers = await getJson(`/api/offers?${params}`);
 
   // sellers: cheapest first; buyers: highest bid first
-  offers.sort((a, b) =>
-    type === "sell"
-      ? a.price_cents - b.price_cents
-      : b.price_cents - a.price_cents,
-  );
+  const sells = offers
+    .filter((o) => o.type === "sell")
+    .sort((a, b) => a.price_cents - b.price_cents);
+  const buys = offers
+    .filter((o) => o.type === "buy")
+    .sort((a, b) => b.price_cents - a.price_cents);
 
-  const list = document.getElementById(listId);
-  if (offers.length === 0) {
+  document.getElementById("sell-count").textContent = sells.length;
+  document.getElementById("buy-count").textContent = buys.length;
+
+  const list = document.getElementById("offer-list");
+  const rows = [...sells, ...buys];
+  if (rows.length === 0) {
     const empty = document.createElement("li");
     empty.textContent = "No offers.";
     list.replaceChildren(empty);
   } else {
-    list.replaceChildren(...offers.map(renderOfferCard));
+    list.replaceChildren(...rows.map(renderOfferCard));
   }
 }
 
-/** Reloads prices and both columns for the current condition. */
+/** Reloads prices, counts and the list for the current condition. */
 async function refresh() {
   try {
-    await Promise.all([
-      loadPrices(),
-      loadSide("sell", "sell-list"),
-      loadSide("buy", "buy-list"),
-    ]);
+    await Promise.all([loadPrices(), loadOffers()]);
     message.textContent = "";
   } catch (err) {
     message.textContent = err.message;
@@ -127,10 +123,15 @@ async function init() {
     document.title = `${product.manufacturer_name} ${product.model_name} - pmakt`;
     document.getElementById("product-title").textContent =
       `${product.manufacturer_name} ${product.model_name} (${product.name})`;
+    document.getElementById("product-year").textContent =
+      `Year: ${product.release_year}`;
     document.getElementById("product-description").textContent =
       describeProduct(product);
+    document.getElementById("product-image").textContent =
+      product.category_name;
     document.getElementById("product-info").hidden = false;
-    document.getElementById("offer-columns").hidden = false;
+    document.getElementById("summaries").hidden = false;
+    document.getElementById("offers-section").hidden = false;
   } catch (err) {
     message.textContent = err.message;
     return;

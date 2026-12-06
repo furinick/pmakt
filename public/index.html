@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pmakt - part market</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>pmakt</h1>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="offers.html">All offers</a>
+        <a href="submit.html">New offer</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="search-title" class="hero">
+        <h2 id="search-title">Find a part</h2>
+        <p>
+          One catalogue entry per real part. Sellers slot into it, so every
+          offer for the same card sits on the same page.
+        </p>
+
+        <form id="search-form">
+          <label
+            >Category
+            <select id="category-select" required>
+              <option value="">Choose a category...</option>
+            </select>
+          </label>
+
+          <label
+            >Manufacturer
+            <select id="manufacturer-select" disabled>
+              <option value="">Any manufacturer</option>
+            </select>
+          </label>
+
+          <label
+            >Product
+            <select id="product-select" required disabled>
+              <option value="">Choose a category first...</option>
+            </select>
+          </label>
+
+          <button type="submit" id="search-button" disabled>Search</button>
+        </form>
+        <p id="search-message" role="status"></p>
+      </section>
+    </main>
+
+    <footer>
+      <p>pmakt, a web development project</p>
+    </footer>
+
+    <script src="js/home.js"></script>
+  </body>
+</html>

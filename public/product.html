@@ -20,9 +20,10 @@
       <p id="product-message" role="status"></p>
 
       <section id="product-info" aria-labelledby="product-title" hidden>
-        <div class="product-image" aria-hidden="true">▣</div>
+        <div class="product-image" id="product-image" aria-hidden="true"></div>
         <div>
           <h2 id="product-title"></h2>
+          <p id="product-year"></p>
           <p id="product-description"></p>
           <label
             >Condition
@@ -35,33 +36,46 @@
               <option value="for parts">For parts</option>
             </select>
           </label>
-          <dl class="prices">
-            <div>
-              <dt>Lowest sell price</dt>
-              <dd id="lowest-sell">-</dd>
-            </div>
-            <div>
-              <dt>Highest buy price</dt>
-              <dd id="highest-buy">-</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      <div class="columns" id="offer-columns" hidden>
-        <section aria-labelledby="sell-title">
-          <h3 id="sell-title">For sale</h3>
-          <ul id="sell-list" class="offer-list"></ul>
+      <div class="summaries" id="summaries" hidden>
+        <section class="summary summary--buy" aria-labelledby="buy-title">
+          <h3 id="buy-title">Buy</h3>
+          <dl>
+            <div>
+              <dt>Highest bid</dt>
+              <dd id="highest-buy">-</dd>
+            </div>
+            <div>
+              <dt>Active requests</dt>
+              <dd id="buy-count">0</dd>
+            </div>
+          </dl>
         </section>
-        <section aria-labelledby="buy-title">
-          <h3 id="buy-title">Wanted</h3>
-          <ul id="buy-list" class="offer-list"></ul>
+        <section class="summary summary--sell" aria-labelledby="sell-title">
+          <h3 id="sell-title">Sell</h3>
+          <dl>
+            <div>
+              <dt>Lowest price</dt>
+              <dd id="lowest-sell">-</dd>
+            </div>
+            <div>
+              <dt>Active listings</dt>
+              <dd id="sell-count">0</dd>
+            </div>
+          </dl>
         </section>
       </div>
+
+      <section id="offers-section" aria-labelledby="offers-title" hidden>
+        <h3 id="offers-title">Offers</h3>
+        <ul id="offer-list" class="offer-list"></ul>
+      </section>
     </main>
 
     <footer>
-      <p>pmakt, a web development project</p>
+      <p>pmakt, a web development project (UFU)</p>
     </footer>
 
     <script src="js/format.js"></script>
